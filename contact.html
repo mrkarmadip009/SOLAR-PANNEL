@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact — Solar Bright Energy</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    function sendQuote(e){
+      e.preventDefault();
+      const name=document.getElementById('name').value.trim();
+      const phone=document.getElementById('phone').value.trim();
+      const msg=document.getElementById('msg').value.trim();
+      if(!name || !phone){ alert('Please enter name and phone.'); return; }
+      const text=encodeURIComponent('Hello! My name is '+name+'. I am interested in solar solutions. Contact: '+phone+'. Message: '+msg);
+      const waUrl='https://wa.me/916353919325?text=' + text;
+      window.open(waUrl,'_blank');
+    }
+  </script>
+</head>
+<body>
+<div class="topbar">Free consultation • Get a quick quote — Call or WhatsApp: <strong>6353919325</strong></div>
+<header class="container header">
+  <div class="brand">
+    <div class="logo">SB</div>
+    <div>
+      <div style="font-weight:800;">Solar Bright Energy</div>
+      <div class="small">Clean energy solutions for homes & businesses</div>
+    </div>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html" class="cta">Contact</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="section">
+    <h2>Contact Us</h2>
+    <p>Phone / WhatsApp: <strong>6353919325</strong></p>
+    <div style="display:flex;gap:18px;flex-wrap:wrap">
+      <div style="flex:1;min-width:260px">
+        <form onsubmit="sendQuote(event)">
+          <div style="margin-bottom:8px">
+            <label class="small">Name</label><br>
+            <input id="name" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6e8eb">
+          </div>
+          <div style="margin-bottom:8px">
+            <label class="small">Phone</label><br>
+            <input id="phone" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6e8eb">
+          </div>
+          <div style="margin-bottom:8px">
+            <label class="small">Message</label><br>
+            <textarea id="msg" rows="4" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6e8eb"></textarea>
+          </div>
+          <div>
+            <button class="btn wa" type="submit">💬 Send via WhatsApp</button>
+            <a class="btn call" href="tel:+916353919325" style="margin-left:8px">📞 Call</a>
+          </div>
+        </form>
+      </div>
+      <div style="flex:1;min-width:280px">
+        <div class="card">
+          <h3>Office Hours</h3>
+          <p class="small">Mon–Sat: 9:00 AM – 6:00 PM</p>
+          <h3 style="margin-top:12px">Service Areas</h3>
+          <p class="small">We serve nearby cities and suburbs. For a custom quote, send your address in the message.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="container footer">
+  © 2025 Solar Bright Energy — All rights reserved • Phone: 6353919325
+</footer>
+
+</body>
+</html>
